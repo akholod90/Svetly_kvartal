@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проект «Светлый квартал» — Всероссийская муниципальная премия «Служение»</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: #E9ECF1;
+    color: #2B3442;
+    font-family: Inter, Manrope, Arial, "Helvetica Neue", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .deck {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 28px 0 44px;
+  }
+
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    flex: 0 0 auto;
+    background: #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(20, 40, 80, 0.14);
+  }
+
+  /* тонкая полоса-триколор */
+  .stripe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    display: flex;
+  }
+  .stripe span { flex: 1 1 0; }
+  .stripe span:nth-child(1) { background: #E6EAF2; }
+  .stripe span:nth-child(2) { background: #1B3A6B; }
+  .stripe span:nth-child(3) { background: #C8102E; }
+
+  .slide-inner {
+    position: relative;
+    height: 100%;
+    padding: 52px 60px 48px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pnum {
+    position: absolute;
+    right: 34px;
+    bottom: 18px;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    color: #9AA6B8;
+  }
+
+  /* Заголовки */
+  .head { margin-bottom: 26px; }
+  .h2 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    color: #14315C;
+  }
+  .h2-sm { font-size: 38px; }
+  .sub {
+    margin-top: 10px;
+    font-size: 19px;
+    color: #5A6B85;
+  }
+
+  /* Сетка */
+  .cols {
+    display: flex;
+    gap: 36px;
+    flex: 1;
+    min-height: 0;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+  }
+  .col-center { justify-content: center; }
+
+  /* Текст */
+  .p {
+    margin: 0 0 14px;
+    font-size: 18px;
+    line-height: 1.52;
+  }
+  .p:last-child { margin-bottom: 0; }
+  .p-sm { font-size: 16.5px; line-height: 1.45; }
+  .p-lg { font-size: 19px; line-height: 1.5; }
+
+  .lead {
+    margin: 0 0 22px;
+    padding-left: 16px;
+    border-left: 4px solid #C8102E;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14315C;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: #1B3A6B;
+  }
+
+  /* Изображения: только contain, без кадрирования */
+  .fig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 0;
+    min-height: 0;
+    min-width: 0;
+  }
+  .fig img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .media-row {
+    display: flex;
+    gap: 18px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+  }
+  .media-row .fig { flex: 1 1 0; }
+
+  /* Панели для текстовых слайдов */
+  .panel {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    padding: 44px 56px;
+    background: #F5F7FA;
+    border-left: 6px solid #1B3A6B;
+  }
+  .panel p {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.5;
+    color: #22303F;
+  }
+
+  .card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 38px;
+    background: #F2F5FA;
+    border-left: 6px solid #C8102E;
+  }
+  .card p {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #14315C;
+  }
+
+  .herb {
+    position: absolute;
+    top: 26px;
+    right: 34px;
+    height: 86px;
+    width: auto;
+  }
+
+  /* Титульный слайд */
+  .title-inner { justify-content: center; padding: 76px 96px; }
+  .title-bar {
+    width: 88px;
+    height: 6px;
+    background: #C8102E;
+    margin-bottom: 30px;
+  }
+  .kicker {
+    font-size: 22px;
+    color: #5A6B85;
+    margin-bottom: 22px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 74px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -1.6px;
+    color: #14315C;
+  }
+  .nom {
+    margin-top: 22px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1B3A6B;
+  }
+  .rule {
+    width: 100%;
+    max-width: 900px;
+    height: 1px;
+    background: #DCE2EC;
+    margin: 34px 0 22px;
+  }
+  .author {
+    max-width: 860px;
+    font-size: 21px;
+    line-height: 1.45;
+    color: #4A5568;
+  }
+
+  /* Финальный слайд */
+  .accent {
+    width: 72px;
+    height: 6px;
+    background: #C8102E;
+    margin-bottom: 30px;
+  }
+  .final-text {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #14315C;
+  }
+
+  /* Фиксированные ширины колонок */
+  .w-380 { flex: 0 0 380px; }
+  .w-400 { flex: 0 0 400px; }
+  .w-420 { flex: 0 0 420px; }
+  .w-440 { flex: 0 0 440px; }
+  .w-470 { flex: 0 0 470px; }
+  .w-480 { flex: 0 0 480px; }
+  .w-520 { flex: 0 0 520px; }
+  .w-540 { flex: 0 0 540px; }
+
+  @media print {
+    html, body { background: #FFFFFF; }
+    .deck { display: block; padding: 0; gap: 0; }
+    .slide {
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+      page-break-after: always;
+    }
+    .slide:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- Слайд 1 — Титульный -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner title-inner">
+      <div class="title-bar"></div>
+      <div class="kicker">Всероссийская муниципальная премия «Служение»</div>
+      <h1>Проект «Светлый квартал»</h1>
+      <div class="nom">Номинация «Диалог с населением — открытость власти»</div>
+      <div class="rule"></div>
+      <div class="author">Роман Андреевич Дидковский, депутат по одномандатному избирательному округу городского округа Тольятти</div>
+    </div>
+    <div class="pnum">1 / 13</div>
+  </section>
+
+  <!-- Слайд 2 — Информация об участнике -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2 h2-sm">Роман Андреевич Дидковский</h2>
+        <div class="sub">Приволжский федеральный округ · Самарская область</div>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <p class="lead">Депутат по одномандатному избирательному округу № 5 городского округа Тольятти</p>
+          <ul class="list">
+            <li>Председатель постоянной комиссии по контролю, общественной безопасности и соблюдению депутатской этики в Думе г.о. Тольятти</li>
+            <li>Первый заместитель руководителя Ассоциации ветеранов СВО Самарской области</li>
+            <li>Директор муниципального бюджетного учреждения «Зеленстрой»</li>
+            <li>Инициатор и один из создателей команды по следж-хоккею «Лада-следж» (г. Тольятти), оказывал помощь в создании следж-хоккейной команды «ЦСК ВВС Следж» (г. Самара)</li>
+            <li>Инициатор и создатель Центра отдыха и реабилитации для участников СВО и членов их семей на полуострове Копылово</li>
+          </ul>
+        </div>
+        <div class="col w-400">
+          <div class="fig"><img src="images/1.jpg" alt="Роман Андреевич Дидковский — images/1.jpg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">2 / 13</div>
+  </section>
+
+  <!-- Слайд 3 — Описание проекта -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Проект «Светлый квартал»</h2>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <p class="p">Проект «Светлый квартал» является крайне актуальным в современных условиях по нескольким причинам. В последние годы наблюдается растущая потребность в инновационных и значимых решениях, которые могут улучшить качество жизни и повысить безопасность людей в городской среде. В условиях стремительной урбанизации и роста населения важность создания устойчивых и светлых пространств становится всё более значимой. Основное противоречие, которое должно было быть решено в рамках проекта, — существующее состояние многих городских пространств и жилых зон, где недостаточно уличного освещения, что создаёт низкий уровень комфорта и безопасности для населения. Желаемое состояние: современные, светлые, комфортные и безопасные пространства, освещение пешеходных зон, проходящих через жилой квартал вдоль школ и детских площадок.</p>
+        </div>
+        <div class="col w-520">
+          <div class="fig"><img src="images/2.jpg" alt="Территория до установки освещения — images/2.jpg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">3 / 13</div>
+  </section>
+
+  <!-- Слайд 4 — Описание проекта -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Описание проекта</h2>
+      </header>
+      <div class="cols">
+        <div class="col w-470">
+          <p class="p">Идея сделать свой округ современнее, светлее, безопаснее и комфортнее для людей зародилась из наказов жителей, на встречах с которыми мы обсуждали проблему освещения двух скверов 11-го квартала.</p>
+          <p class="p">Пожелания жителей — это современные, светлые, комфортные и безопасные пространства, освещение пешеходных зон, проходящих через жилой квартал вдоль школ и детских площадок.</p>
+        </div>
+        <div class="media-row">
+          <div class="fig"><img src="images/3.jpg" alt="Встреча с жителями — images/3.jpg"></div>
+          <div class="fig"><img src="images/4.png" alt="Встреча с жителями — images/4.png"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">4 / 13</div>
+  </section>
+
+  <!-- Слайд 5 — Описание проекта -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Описание проекта</h2>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <p class="p p-sm">Проект «Светлый квартал» направлен на устранение недостатка уличного освещения жилых зон и общественных пространств путём внедрения инновационных архитектурных и инженерных решений, которые позволят создать более светлые, энергоэффективные и безопасные пространства, соответствующие современным требованиям устойчивого развития.</p>
+          <p class="p p-sm">В ходе регулярных встреч и мероприятий, направленных на повышение социальной активности и взаимодействия, жители были привлечены к участию в проекте.</p>
+          <p class="p p-sm">Территориальное общественное самоуправление 11-го квартала поддержало инициативу жителей и утвердило проект «Светлый квартал».</p>
+          <div class="fig"><img src="images/5.jpg" alt="Встреча с жителями — images/5.jpg"></div>
+        </div>
+        <div class="col w-540">
+          <div class="fig" style="flex:0 0 232px"><img src="images/6.png" alt="Встреча с жителями — images/6.png"></div>
+          <div class="fig" style="margin-top:16px"><img src="images/7.jpg" alt="Схема проекта — images/7.jpg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">5 / 13</div>
+  </section>
+
+  <!-- Слайд 6 — Описание проекта -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Описание проекта</h2>
+      </header>
+      <div class="panel">
+        <p>Пожелания жителей — это современные, светлые, комфортные и безопасные пространства, освещение двух пешеходных зон, проходящих через жилой квартал вдоль школ и детских площадок.</p>
+        <p>Методы и инструменты реализации проекта — это установка современного уличного освещения, использование энергоэффективных светодиодных ламп для повышения уровня освещённости в общественных местах.</p>
+      </div>
+    </div>
+    <div class="pnum">6 / 13</div>
+  </section>
+
+  <!-- Слайд 7 — Описание проекта -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <img class="herb" src="images/8.png" alt="Герб города Тольятти — images/8.png">
+      <header class="head">
+        <h2 class="h2">Описание проекта</h2>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <p class="p p-sm">Наказы избирателей — это не просто формальность, а реальный механизм, который помогает власти слышать голос народа и совместно решать насущные задачи.</p>
+          <p class="p p-sm">Администрация городского округа Тольятти поддержала наших жителей, и проект «Светлый квартал» был включён в муниципальную программу «Благоустройство городского округа Тольятти на 2025–2030 годы».</p>
+          <p class="p p-sm">Утверждённый наказ вошёл в план развития территории и бюджет, что позволило заранее заложить средства на решение проблемы — освещение 11-го квартала.</p>
+          <p class="p p-sm">Взаимодействие между гражданами и их представителями делает власть более открытой и отзывчивой к нуждам людей.</p>
+          <p class="p p-sm">Депутат и органы власти несут ответственность за реализацию наказов жителей. От создания проекта и процесса монтажа уличного освещения осуществлялся административный и общественный контроль, проводился отчёт депутата о ходе выполнения проекта.</p>
+        </div>
+        <div class="media-row w-480" style="flex:0 0 480px">
+          <div class="fig"><img src="images/9.png" alt="Встреча с жителями — images/9.png"></div>
+          <div class="fig"><img src="images/10.jpg" alt="Встреча с жителями — images/10.jpg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">7 / 13</div>
+  </section>
+
+  <!-- Слайд 8 — Результат -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Результат</h2>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <p class="p">В результате реализации проекта благоустроены два сквера, две пешеходные зоны, проходящие через весь 11-й квартал, общей протяжённостью 2 км; обеспечен доступ к двум образовательным учреждениям — МБУ «Школа № 59» и МБУ «Лицей № 67».</p>
+        </div>
+        <div class="col w-440">
+          <div class="fig"><img src="images/11.jpg" alt="Установленное освещение — images/11.jpg"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">8 / 13</div>
+  </section>
+
+  <!-- Слайд 9 — Описание работы -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Описание работы</h2>
+      </header>
+      <div class="panel">
+        <p>В процессе выполнения электромонтажных работ было установлено оборудование: новые опоры — 61 шт., новые светодиодные светильники российского производства, 2 прибора учёта.</p>
+        <p>Энергоэффективность проекта заключается в том, что новые светильники потребляют на 40% меньше электроэнергии по сравнению со старыми аналогами.</p>
+        <p>Технологическая модернизация проекта выполнена на основе цифровой модели сети наружного освещения.</p>
+      </div>
+    </div>
+    <div class="pnum">9 / 13</div>
+  </section>
+
+  <!-- Слайд 10 — Итоговый результат -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Итоговый результат</h2>
+      </header>
+      <div class="cols">
+        <div class="col">
+          <p class="p">Качественные изменения после реализации проекта «Светлый квартал» заключаются в повышении уровня освещённости в тёмное время суток, что положительно сказалось на безопасности взрослых и детей, учащихся в МБУ «Школа № 59» и МБУ «Лицей № 67».</p>
+          <p class="p">Внедрение современных технологий позволило снизить нагрузку на городской бюджет за счёт экономии электроэнергии.</p>
+          <p class="p">Таким образом, проект «Светлый квартал» продемонстрировал, как модернизация инфраструктуры может привести к существенному улучшению качества городской среды — как с точки зрения комфорта и безопасности жителей, так и с позиции экономической эффективности.</p>
+        </div>
+        <div class="col w-380">
+          <div class="card">
+            <p>Сумма затрат на монтаж уличного освещения составила 7,2 млн руб.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">10 / 13</div>
+  </section>
+
+  <!-- Слайд 11 — Результаты -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Результаты</h2>
+      </header>
+      <div class="panel">
+        <p>Улучшение освещения и благоустройство территории способствуют повышению безопасности и комфорта, что, в свою очередь, ведёт к снижению уровня преступности и улучшению общественного здоровья.</p>
+        <p>Вовлечение жителей в общественную жизнь способствует укреплению сообщества, повышению социальной активности и улучшению межличностных отношений. Всё это в совокупности создаёт условия для успешного развития квартала и повышения уровня жизни его жителей.</p>
+      </div>
+    </div>
+    <div class="pnum">11 / 13</div>
+  </section>
+
+  <!-- Слайд 12 — Благодарности -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <header class="head">
+        <h2 class="h2">Благодарности</h2>
+      </header>
+      <div class="cols">
+        <div class="col col-center w-440">
+          <p class="p p-lg">Территориальное общественное самоуправление и жители 11-го квартала, образовательные учреждения с благодарностью отметили работу депутата Дидковского Р. А. за содействие в решении вопросов благоустройства, внимательное отношение к проблемам жителей округа.</p>
+        </div>
+        <div class="media-row">
+          <div class="fig"><img src="images/12.png" alt="Благодарность — images/12.png"></div>
+          <div class="fig"><img src="images/13.png" alt="Благодарность — images/13.png"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">12 / 13</div>
+  </section>
+
+  <!-- Слайд 13 — Финальный слайд -->
+  <section class="slide">
+    <div class="stripe"><span></span><span></span><span></span></div>
+    <div class="slide-inner">
+      <div class="cols">
+        <div class="col col-center">
+          <div class="accent"></div>
+          <p class="final-text">Диалог с населением — открытость власти делает управление более прозрачным и отзывчивым к нуждам людей. Такой подход позволяет оперативно выявлять и решать повседневные вопросы жителей, повышает качество жизни и укрепляет доверие к власти.</p>
+        </div>
+        <div class="col w-420">
+          <div class="fig"><img src="images/14.png" alt="Освещение — images/14.png"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pnum">13 / 13</div>
+  </section>
+
+</div>
+</body>
+</html>
